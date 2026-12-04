@@ -33,4 +33,5 @@ test check: all
 
 # Clean-up directives
 clean:
-	-del a.out core *.o *.obj *~ $(BIN)
+	-@del /Q a.out core *.o *.obj *% *~ $(TEST_RUNNER) 2>NUL
+	-@del /Q testdata-* 2>NUL
