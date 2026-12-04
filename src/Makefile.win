@@ -1,0 +1,19 @@
+BIN  = ..\slinktool.exe
+SRCS = slinkinfo.c slinktool.c
+OBJS = $(SRCS:.c=.obj)
+
+CFLAGS = /DWIN32_LEAN_AND_MEAN /I..\ezxml /I..\libslink /I..\libmseed
+LDFLAGS = /LIBPATH:..\ezxml /LIBPATH:..\libslink /LIBPATH:..\libmseed
+
+LIBS = libslink.lib libmseed.lib libezxml.lib ws2_32.lib bcrypt.lib
+
+all: $(BIN)
+
+$(BIN): $(OBJS)
+	cl $(OBJS) /Fe$(BIN) /link $(LDFLAGS) $(LIBS)
+
+.c.obj:
+	cl /c $(CFLAGS) $<
+
+clean:
+	-@del /Q $(OBJS) $(BIN) 2>NUL

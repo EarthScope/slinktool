@@ -1,0 +1,11 @@
+#
+# Nmake file for slinktool - MS Visual C/C++
+# Use 'nmake -f Makefile.win'
+
+build :: all
+
+all clean ::
+	@cd ezxml     && $(MAKE) /nologo -f Makefile.win $*
+	@cd libslink  && $(MAKE) /nologo -f Makefile.win $*
+	@cd libmseed  && $(MAKE) /nologo -f Makefile.win $*
+	@cd src       && $(MAKE) /nologo -f Makefile.win $*
